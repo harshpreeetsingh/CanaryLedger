@@ -26,3 +26,7 @@ Supply one row per segment and arm with positive requests and errors between zer
 The tool builds Wilson intervals with a Bonferroni adjustment across both arms of every segment at a nominal family error rate of 5%. Subtracting opposite endpoints gives a conservative comparison using approximate intervals. Decisions use unrounded values. The tool emits JSON and never changes a deployment.
 
 Run `python3 -m unittest` to test the decision rules.
+
+## Offline visual report
+
+Run `python3 canary.py rollout.csv --html > review.html` and open the file in a browser. The report uses no external resources. Exit codes are unchanged. Treat labels in the report as private.

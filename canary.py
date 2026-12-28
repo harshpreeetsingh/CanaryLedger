@@ -70,6 +70,11 @@ def main():
         help="absolute error-rate increase as a fraction",
     )
     p.add_argument("--minimum", type=int, default=500)
+    p.add_argument(
+        "--html",
+        action="store_true",
+        help="emit an offline HTML report instead of JSON",
+    )
     args = p.parse_args()
     try:
         with open(args.csv, newline="", encoding="utf-8-sig") as f:
@@ -79,7 +84,12 @@ def main():
             result = evaluate(rows, args.budget, args.minimum)
     except (OSError, ValueError, csv.Error):
         p.error("check CSV header, counts, segment arms and policy")
-    print(json.dumps(result, indent=2, allow_nan=False))
+    if args.html:
+        from report import render
+
+        print(render(result))
+    else:
+        print(json.dumps(result, indent=2, allow_nan=False))
     return {"promote": 0, "hold": 3, "rollback": 4}[result["decision"]]
 
 

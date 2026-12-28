@@ -48,3 +48,12 @@ class Policy(unittest.TestCase):
         self.assertAlmostEqual(lo, 0)
         self.assertAlmostEqual(hi, 4 / 104)
         self.assertAlmostEqual(bounds(100, 100, 2)[0], 100 / 104)
+
+
+class Report(unittest.TestCase):
+    def test_label(self):
+        from report import render
+
+        html = render(evaluate([("<script>", "trial", 10, 0)]))
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
