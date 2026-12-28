@@ -1,0 +1,34 @@
+{
+  "decision": "rollback",
+  "budget_pp": 0.5,
+  "segments": [
+    {
+      "segment": "desktop",
+      "decision": "promote",
+      "reason": "within budget",
+      "delta_pp": -0.7,
+      "interval_pp": [
+        -0.7406,
+        -0.65939
+      ],
+      "requests": [
+        900000,
+        900000
+      ]
+    },
+    {
+      "segment": "mobile",
+      "decision": "rollback",
+      "reason": "above budget",
+      "delta_pp": 3.0,
+      "interval_pp": [
+        2.76637,
+        3.23326
+      ],
+      "requests": [
+        100000,
+        100000
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+segment,arm,requests,errors
+desktop,base,900000,9000
+desktop,trial,900000,2700
+mobile,base,100000,1000
+mobile,trial,100000,4000
