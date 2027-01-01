@@ -1,5 +1,7 @@
 __pycache__/
 .venv/
 .env*
-*.csv
 *.html
+*.csv
+!rollout.csv
+.ruff_cache/
