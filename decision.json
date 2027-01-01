@@ -1,6 +1,7 @@
 {
   "decision": "rollback",
   "budget_pp": 0.5,
+  "minimum": 500,
   "segments": [
     {
       "segment": "desktop",
